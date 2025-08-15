@@ -1,0 +1,242 @@
+<script>
+    (function (){
+
+    mrmChangeFunction()
+  
+    // when popstate
+    window.addEventListener("popstate", (event) => {
+      //do something
+      mrmChangeFunction()
+    });
+    
+    function mrmChangeFunction() {
+      whenReady(
+        () => {
+          return (
+            //generally a jQuery statement for an element that needs to be loaded on the page
+            document.querySelector(".mini-cart-magic-hand-container") ||
+            document.querySelector(".prt-footer-espot-text") ||
+            document.querySelector('article.rewardMessaging') ||
+            window.location.pathname.startsWith("/product/gm-energy-v2h-bundle-99999910") ||
+            window.location.pathname.startsWith("/product/gm-energy-v2h-enablement-kit-99999904")
+          );
+        },
+        () => {
+            //meat and potatoes of function
+            let newEcomTag = `
+              <div>Speak with a Home Energy Consultant - <span><a href="https://gmenergy.gm.com/energyappointment/s/">Book an Appointment</a></span></div>
+            `;
+
+            let footerPhoneNumber = `
+              <p style="line-height: 20px">
+                Need help, call 
+                <a href="tel:18336476937">1-833-647-6937</a>
+                .
+              </p>
+            `;
+
+            const mrmPdpCallout = `
+              <div class="mrm-pdp-charger-callout-container2">
+					      <div class='mrm-pdp-charger-callout'>
+						      <span>15% off, use code <span class="mrm-voucher"><strong>ENERGY15</strong></span><sup data-disc="August 2025 Charger Promo Coupon Disclaimer GMC Acc">4</sup><span>
+					      </div>
+              </div>
+            `;
+
+            //update magichand container
+            let miniCartMagicHandContainer = document.querySelector(".mini-cart-magic-hand-container");
+            if (miniCartMagicHandContainer) {
+              miniCartMagicHandContainer.innerHTML = newEcomTag;
+            } else {
+              console.warn("mini-cart-magic-hand-container not found");
+            }
+
+            //update footer phone number
+            let footerNumberContainer = document.querySelector(".prt-footer-espot-text");
+            if (footerNumberContainer) {
+              footerNumberContainer.innerHTML = footerPhoneNumber;
+            } else {
+              console.warn("footerNumberContainer not found");
+            }
+
+            //update Callout on PDP
+            if (jQuery('.mrm-pdp-charger-callout-container2').length < 1) {
+              if (jQuery('.mrm-pdp-charger-callout-container').length > 0) {
+                jQuery('.mrm-pdp-charger-callout-container').prepend(mrmPdpCallout);
+              } else {
+                jQuery('article.rewardMessaging').prepend(mrmPdpCallout);
+              }
+            }
+
+        }
+      )
+    }
+  
+    let checkForPageChanges = setInterval(function() {
+    // if the page has changed
+      mrmChangeFunction();
+    }, 500);
+
+    function whenReady(readyFunc, actionFunc, options) {
+      if (readyFunc()) {
+        actionFunc.apply(this);
+      } else {
+        if (!options) options = {};
+        if (!options.current) options.current = 0;
+        if (!options.max) options.max = 60000;
+        if (!options.interval) options.interval = 500;
+        if (options.current < options.max) {
+          setTimeout(function () {
+            options.current += options.interval;
+            whenReady(readyFunc, actionFunc, options);
+          }, options.interval);
+        } else if (options.ontimeout) {
+          options.ontimeout();
+        }
+      }
+      return true;
+    }
+    
+    // add style if you wanted
+    jQuery("body").append(`
+    <style>
+		@media screen and (min-width: 768px) {
+			.mrm-pdp-icon {
+				margin-right: 1rem;
+			}
+			.mrm-charger-shipLabel {
+				background-color: #F8F8F8;
+				color: #1D7713;
+				border-radius: 8px;
+				text-align: center;
+				height: 48px;
+				vertical-align: middle;
+				font-family: GMGlobalSans, Helvetica, Arial, sans-serif;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				padding-left: 16px;
+				padding-right: 16px;
+			}
+			#product-qty-and-pricing {
+				padding-bottom: 2%;
+			}
+			.mrm-pdp-charger-callout-container2 {
+				width: 100%;
+				display: flex;
+				justify-content: end;
+			}
+			.mrm-pdp-charger-callout {
+				border: 2px solid #1D7713;
+				border-radius: 8px;
+				text-align: center;
+				font-size: 1.25rem;
+				height: 48px;
+				vertical-align: middle;
+				font-family: Roboto,Helvetica,NanumGothic,sans-serif;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				margin-bottom: 1rem;
+				padding-left: 16px;
+				padding-right: 16px;
+				width: 75%
+			}
+			.mrm-shipping-selector-radio {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				margin-bottom: -25px;
+			}
+		}
+		@media screen and (max-width: 767px) {
+			.mrm-charger-shipLabel {
+				background-color: #F8F8F8;
+				color: #1D7713;
+				border-radius: 8px;
+				text-align: center;
+				height: 48px;
+				vertical-align: middle;
+				font-family: GMGlobalSans, Helvetica, Arial, sans-serif;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				padding-left: 16px;
+				padding-right: 16px;
+			}
+			.mrm-pdp-charger-callout-container2 {
+				width: 100%;
+				display: flex;
+				justify-content: end;
+			}
+			.mrm-pdp-charger-callout {
+				border: 2px solid #1D7713;
+				border-radius: 8px;
+				text-align: center;
+				font-size: 0.8rem;
+				height: 60px;
+				vertical-align: middle;
+				font-family: Roboto,Helvetica,NanumGothic,sans-serif;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				width: 100%;
+				margin-bottom: 2rem;
+				padding-left: 16px;
+				padding-right: 16px;
+				width: 75%
+			}
+		}
+		.rewardMessaging {
+			flex-direction: column;
+		}
+		.mrm-voucher {
+			font-weight: bold;
+			color: #1D7713;
+		}
+		@media screen and (min-width: 993px) {
+			.mrm-cart-charger-callout {
+				border: 2px solid #000000;
+				border-radius: 8px;
+				text-align: left;
+				font-size: 1rem;
+				height: 60px;
+				vertical-align: middle;
+				font-family: Roboto,Helvetica,NanumGothic,sans-serif;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				padding-left: 16px;
+				padding-right: 16px;
+                width: 14rem;
+                margin-top: 12px;
+			}
+            .mrm-cart-icon {
+                margin-right: 8px;
+            }
+		}
+		@media screen and (max-width: 992px) {
+			.mrm-cart-charger-callout {
+				border: 2px solid #000000;
+				border-radius: 8px;
+				font-size: 1rem;
+				height: 60px;
+				vertical-align: middle;
+				font-family: Roboto,Helvetica,NanumGothic,sans-serif;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				padding: 0.5rem;
+				cursor: pointer;
+				min-width: 14rem;
+				text-align: left;
+                margin-top: 12px;
+			}
+			.mrm-cart-icon {
+				margin-right: 1rem;
+			}
+		}
+    </style>
+    `);
+  })()
+  </script>
