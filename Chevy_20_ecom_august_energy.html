@@ -14,16 +14,17 @@
         () => {
           return (
             //generally a jQuery statement for an element that needs to be loaded on the page
-            document.querySelector(".mini-cart-magic-hand-container") ||
-            document.querySelector(".prt-footer-espot-text") ||
-            document.querySelector('article.rewardMessaging') ||
-            // window.location.pathname.startsWith("/product/gm-energy-storage-bundle-106-kwh-99999911") ||
-            // window.location.pathname.startsWith("/product/gm-energy-storage-bundle-177-kwh-99999912") ||
-            // window.location.pathname.startsWith("/product/gm-energy-storage-bundle-354-kwh-99999913") ||
-            // window.location.pathname.startsWith("/product/gm-energy-home-system-106-kwh-99999914") ||
-            // window.location.pathname.startsWith("/product/gm-energy-home-system-177-kwh-99999915") ||
-            // window.location.pathname.startsWith("/product/gm-energy-home-system-354-kwh-99999916")
-			window.location.pathname.startsWith("/product/first-and-second-row-premium-all-weather-floor-liners-in-jet-black-with-bowtie-logo-26371179")
+            document.querySelector(".mini-cart-magic-hand-container") &&
+            document.querySelector(".prt-footer-espot-text") &&
+            document.querySelector('article.rewardMessaging') && (
+				// window.location.pathname.startsWith("/product/gm-energy-storage-bundle-106-kwh-99999911") ||
+				// window.location.pathname.startsWith("/product/gm-energy-storage-bundle-177-kwh-99999912") ||
+				// window.location.pathname.startsWith("/product/gm-energy-storage-bundle-354-kwh-99999913") ||
+				// window.location.pathname.startsWith("/product/gm-energy-home-system-106-kwh-99999914") ||
+				// window.location.pathname.startsWith("/product/gm-energy-home-system-177-kwh-99999915") ||
+				// window.location.pathname.startsWith("/product/gm-energy-home-system-354-kwh-99999916")
+				window.location.pathname.startsWith("/product/first-and-second-row-premium-all-weather-floor-liners-in-jet-black-with-bowtie-logo-26371179")
+			)
           );
         },
         () => {

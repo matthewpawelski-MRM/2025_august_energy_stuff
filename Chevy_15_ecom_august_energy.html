@@ -14,12 +14,13 @@
         () => {
           return (
             //generally a jQuery statement for an element that needs to be loaded on the page
-            document.querySelector(".mini-cart-magic-hand-container") ||
-            document.querySelector(".prt-footer-espot-text") ||
-            document.querySelector('article.rewardMessaging') ||
-            // window.location.pathname.startsWith("/product/gm-energy-v2h-bundle-99999910") ||
-            // window.location.pathname.startsWith("/product/gm-energy-v2h-enablement-kit-99999904")
-			window.location.pathname.startsWith("/product/first-and-second-row-premium-all-weather-floor-liners-in-jet-black-with-bowtie-logo-26371179")
+            document.querySelector(".mini-cart-magic-hand-container") &&
+            document.querySelector(".prt-footer-espot-text") &&
+            document.querySelector('article.rewardMessaging') && (
+            	// window.location.pathname.startsWith("/product/gm-energy-v2h-bundle-99999910") ||
+            	// window.location.pathname.startsWith("/product/gm-energy-v2h-enablement-kit-99999904")
+				window.location.pathname.startsWith("/product/first-and-second-row-premium-all-weather-floor-liners-in-jet-black-with-bowtie-logo-26371179")
+			)
           );
         },
         () => {
