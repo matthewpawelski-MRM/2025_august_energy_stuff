@@ -15,8 +15,8 @@
           return (
             //generally a jQuery statement for an element that needs to be loaded on the page
             document.querySelector(".mini-cart-magic-hand-container") &&
-            document.querySelector(".prt-footer-espot-text") &&
-            document.querySelector('article.rewardMessaging') && (
+            document.querySelector("section#ac-pd-description-part") &&
+            document.querySelector('.ac-footer-disclaimer') && (
 				window.location.pathname.startsWith("/product/gm-energy-v2h-bundle-99999910") ||
 				window.location.pathname.startsWith("/product/gm-energy-v2h-enablement-kit-99999904")
 			)
@@ -25,7 +25,7 @@
         () => {
             //meat and potatoes of function
             let newEcomTag = `
-              <div>Speak with a Home Energy Consultant - <span><a href="https://gmenergy.gm.com/energyappointment/s/">Book an Appointment</a></span></div>
+              <div>Speak with a Home Energy Consultant - <span><a href="https://gmenergy.gm.com/energyappointment/s/" target="_blank">Book an Appointment</a></span></div>
             `;
 
             let footerPhoneNumber = `
@@ -53,7 +53,7 @@
             }
 
             //update footer phone number
-            let footerNumberContainer = document.querySelector(".prt-footer-espot-text");
+            let footerNumberContainer = document.querySelector(".ac-footer-disclaimer");
             if (footerNumberContainer) {
               footerNumberContainer.innerHTML = footerPhoneNumber;
             } else {
@@ -65,7 +65,7 @@
               if (jQuery('.mrm-pdp-charger-callout-container').length > 0) {
                 jQuery('.mrm-pdp-charger-callout-container').prepend(mrmPdpCallout);
               } else {
-                jQuery('article.rewardMessaging').prepend(mrmPdpCallout);
+                jQuery('section#ac-pd-description-part').after(mrmPdpCallout);
               }
             }
 
