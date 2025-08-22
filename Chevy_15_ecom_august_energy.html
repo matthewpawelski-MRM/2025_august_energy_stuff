@@ -7,6 +7,7 @@
     window.addEventListener("popstate", (event) => {
       //do something
       mrmChangeFunction()
+	  mrmChangeBackFunction();
     });
     
     function mrmChangeFunction() {
@@ -17,8 +18,8 @@
             document.querySelector(".mini-cart-magic-hand-container") &&
             document.querySelector("section#ac-pd-description-part") &&
             document.querySelector('.ac-footer-disclaimer') && (
-            	window.location.pathname.startsWith("/product/gm-energy-v2h-bundle-99999910") ||
-            	window.location.pathname.startsWith("/product/gm-energy-v2h-enablement-kit-99999904")
+				window.location.pathname.startsWith("/product/gm-energy-v2h-bundle-99999910") ||
+				window.location.pathname.startsWith("/product/gm-energy-v2h-enablement-kit-99999904")
 			)
           );
         },
@@ -72,11 +73,44 @@
         }
       )
     }
-  
-    let checkForPageChanges = setInterval(function() {
-    // if the page has changed
-      mrmChangeFunction();
-    }, 500);
+
+	
+
+    function mrmChangeBackFunction() {
+            whenReady(
+                () => {
+                    return (!
+                        (document.querySelector(".mini-cart-magic-hand-container") &&
+                            document.querySelector("section#ac-pd-description-part") &&
+                            document.querySelector('.ac-footer-disclaimer') && (
+                                window.location.pathname.startsWith("/product/gm-energy-v2h-bundle-99999910") ||
+								window.location.pathname.startsWith("/product/gm-energy-v2h-enablement-kit-99999904"))
+                        )
+                    );
+                },
+                () => {
+                    let oldFooterPhoneNumber = `
+              <p style="line-height: 20px" data-flk-success="atNodeInserted245">Accessory questions, need help call <a href="tel:18448471118" data-flk-success="atNodeInserted245" data-di-id="di-id-b9f3ffae-e102b708">1-844-847-1118</a>.</p>
+            `;
+
+                    //update old footer phone number
+                    let footerNumberContainer = document.querySelector(".ac-footer-disclaimer");
+                    if (footerNumberContainer) {
+                        footerNumberContainer.innerHTML = oldFooterPhoneNumber;
+                    } else {
+                        console.warn("footerNumberContainer not found");
+                    }
+                }
+            )
+        }
+
+        // Attach a listener for all clicks on the page
+        document.addEventListener("click", function() {
+            //       setTimeout(function() {
+            mrmChangeFunction();
+            mrmChangeBackFunction()
+            //       }, 500);
+        });
 
     function whenReady(readyFunc, actionFunc, options) {
       if (readyFunc()) {

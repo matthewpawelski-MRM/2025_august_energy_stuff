@@ -1,38 +1,39 @@
 <script>
-    (function (){
+    (function() {
 
-    mrmChangeFunction()
-  
-    // when popstate
-    window.addEventListener("popstate", (event) => {
-      //do something
-      mrmChangeFunction()
-    });
-    
-    function mrmChangeFunction() {
-      whenReady(
-        () => {
-          return (
-            //generally a jQuery statement for an element that needs to be loaded on the page
-            document.querySelector(".mini-cart-magic-hand-container") &&
-            document.querySelector("section#ac-pd-description-part") &&
-            document.querySelector('.ac-footer-disclaimer') && (
-				window.location.pathname.startsWith("/product/gm-energy-storage-bundle-106-kwh-99999911") ||
-				window.location.pathname.startsWith("/product/gm-energy-storage-bundle-177-kwh-99999912") ||
-				window.location.pathname.startsWith("/product/gm-energy-storage-bundle-354-kwh-99999913") ||
-				window.location.pathname.startsWith("/product/gm-energy-home-system-106-kwh-99999914") ||
-				window.location.pathname.startsWith("/product/gm-energy-home-system-177-kwh-99999915") ||
-				window.location.pathname.startsWith("/product/gm-energy-home-system-354-kwh-99999916")
-			)
-          );
-        },
-        () => {
-            //meat and potatoes of function
-            let newEcomTag = `
+        mrmChangeFunction()
+
+        // when popstate
+        window.addEventListener("popstate", (event) => {
+            //do something
+            mrmChangeFunction()
+            mrmChangeBackFunction();
+        });
+
+        function mrmChangeFunction() {
+            whenReady(
+                () => {
+                    return (
+                        //generally a jQuery statement for an element that needs to be loaded on the page
+                        document.querySelector(".mini-cart-magic-hand-container") &&
+                        document.querySelector("section#ac-pd-description-part") &&
+                        document.querySelector('.ac-footer-disclaimer') && (
+                            window.location.pathname.startsWith("/product/gm-energy-storage-bundle-106-kwh-99999911") ||
+                            window.location.pathname.startsWith("/product/gm-energy-storage-bundle-177-kwh-99999912") ||
+                            window.location.pathname.startsWith("/product/gm-energy-storage-bundle-354-kwh-99999913") ||
+                            window.location.pathname.startsWith("/product/gm-energy-home-system-106-kwh-99999914") ||
+                            window.location.pathname.startsWith("/product/gm-energy-home-system-177-kwh-99999915") ||
+                            window.location.pathname.startsWith("/product/gm-energy-home-system-354-kwh-99999916")
+                        )
+                    );
+                },
+                () => {
+                    //meat and potatoes of function
+                    let newEcomTag = `
               <div>Speak with a Home Energy Consultant - <span><a href="https://gmenergy.gm.com/energyappointment/s/" target="_blank">Book an Appointment</a></span></div>
             `;
 
-            let footerPhoneNumber = `
+                    let footerPhoneNumber = `
               <p style="line-height: 20px">
                 Need help, call 
                 <a href="tel:18336476937">1-833-647-6937</a>
@@ -40,7 +41,7 @@
               </p>
             `;
 
-            const mrmPdpCallout = `
+                    const mrmPdpCallout = `
               <div class="mrm-pdp-charger-callout-container2">
 					      <div class='mrm-pdp-charger-callout'>
 						      <span>20% off, use code <span class="mrm-voucher"><strong>ENERGY20</strong></span><sup data-disc="August 2025 GME Home Promo Coupon Disclaimer Cadillac Acc">5</sup><span>
@@ -48,62 +49,98 @@
               </div>
             `;
 
-            //update magichand container
-            let miniCartMagicHandContainer = document.querySelector(".mini-cart-magic-hand-container");
-            if (miniCartMagicHandContainer) {
-              miniCartMagicHandContainer.innerHTML = newEcomTag;
-            } else {
-              console.warn("mini-cart-magic-hand-container not found");
-            }
+                    //update magichand container
+                    let miniCartMagicHandContainer = document.querySelector(".mini-cart-magic-hand-container");
+                    if (miniCartMagicHandContainer) {
+                        miniCartMagicHandContainer.innerHTML = newEcomTag;
+                    } else {
+                        console.warn("mini-cart-magic-hand-container not found");
+                    }
 
-            //update footer phone number
-            let footerNumberContainer = document.querySelector(".ac-footer-disclaimer");
-            if (footerNumberContainer) {
-              footerNumberContainer.innerHTML = footerPhoneNumber;
-            } else {
-              console.warn("footerNumberContainer not found");
-            }
+                    //update footer phone number
+                    let footerNumberContainer = document.querySelector(".ac-footer-disclaimer");
+                    if (footerNumberContainer) {
+                        footerNumberContainer.innerHTML = footerPhoneNumber;
+                    } else {
+                        console.warn("footerNumberContainer not found");
+                    }
 
-            //update Callout on PDP
-            if (jQuery('.mrm-pdp-charger-callout-container2').length < 1) {
-              if (jQuery('.mrm-pdp-charger-callout-container').length > 0) {
-                jQuery('.mrm-pdp-charger-callout-container').prepend(mrmPdpCallout);
-              } else {
-                jQuery('section#ac-pd-description-part').after(mrmPdpCallout);
-              }
-            }
+                    //update Callout on PDP
+                    if (jQuery('.mrm-pdp-charger-callout-container2').length < 1) {
+                        if (jQuery('.mrm-pdp-charger-callout-container').length > 0) {
+                            jQuery('.mrm-pdp-charger-callout-container').prepend(mrmPdpCallout);
+                        } else {
+                            jQuery('section#ac-pd-description-part').after(mrmPdpCallout);
+                        }
+                    }
 
+                }
+            )
         }
-      )
-    }
-  
-    let checkForPageChanges = setInterval(function() {
-    // if the page has changed
-      mrmChangeFunction();
-    }, 500);
 
-    function whenReady(readyFunc, actionFunc, options) {
-      if (readyFunc()) {
-        actionFunc.apply(this);
-      } else {
-        if (!options) options = {};
-        if (!options.current) options.current = 0;
-        if (!options.max) options.max = 60000;
-        if (!options.interval) options.interval = 500;
-        if (options.current < options.max) {
-          setTimeout(function () {
-            options.current += options.interval;
-            whenReady(readyFunc, actionFunc, options);
-          }, options.interval);
-        } else if (options.ontimeout) {
-          options.ontimeout();
+
+        function mrmChangeBackFunction() {
+            whenReady(
+                () => {
+                    return (!
+                        (document.querySelector(".mini-cart-magic-hand-container") &&
+                            document.querySelector("section#ac-pd-description-part") &&
+                            document.querySelector('.ac-footer-disclaimer') && (
+                                window.location.pathname.startsWith("/product/gm-energy-storage-bundle-106-kwh-99999911") ||
+                                window.location.pathname.startsWith("/product/gm-energy-storage-bundle-177-kwh-99999912") ||
+                                window.location.pathname.startsWith("/product/gm-energy-storage-bundle-354-kwh-99999913") ||
+                                window.location.pathname.startsWith("/product/gm-energy-home-system-106-kwh-99999914") ||
+                                window.location.pathname.startsWith("/product/gm-energy-home-system-177-kwh-99999915") ||
+                                window.location.pathname.startsWith("/product/gm-energy-home-system-354-kwh-99999916"))
+                        )
+                    );
+                },
+                () => {
+                    let oldFooterPhoneNumber = `
+              <p style="line-height: 20px" data-flk-success="atNodeInserted245">Accessory questions, need help call <a href="tel:18448471118" data-flk-success="atNodeInserted245" data-di-id="di-id-b9f3ffae-e102b708">1-844-847-1118</a>.</p>
+            `;
+
+                    //update old footer phone number
+                    let footerNumberContainer = document.querySelector(".ac-footer-disclaimer");
+                    if (footerNumberContainer) {
+                        footerNumberContainer.innerHTML = oldFooterPhoneNumber;
+                    } else {
+                        console.warn("footerNumberContainer not found");
+                    }
+                }
+            )
         }
-      }
-      return true;
-    }
-    
-    // add style if you wanted
-    jQuery("body").append(`
+
+        // Attach a listener for all clicks on the page
+        document.addEventListener("click", function() {
+            //       setTimeout(function() {
+            mrmChangeFunction();
+            mrmChangeBackFunction()
+            //       }, 500);
+        });
+
+        function whenReady(readyFunc, actionFunc, options) {
+            if (readyFunc()) {
+                actionFunc.apply(this);
+            } else {
+                if (!options) options = {};
+                if (!options.current) options.current = 0;
+                if (!options.max) options.max = 6000;
+                if (!options.interval) options.interval = 500;
+                if (options.current < options.max) {
+                    setTimeout(function() {
+                        options.current += options.interval;
+                        whenReady(readyFunc, actionFunc, options);
+                    }, options.interval);
+                } else if (options.ontimeout) {
+                    options.ontimeout();
+                }
+            }
+            return true;
+        }
+
+        // add style if you wanted
+        jQuery("body").append(`
     <style>
 		@media screen and (min-width: 768px) {
 			.mrm-pdp-icon {
@@ -243,5 +280,5 @@
 		}
     </style>
     `);
-  })()
-  </script>
+    })()
+</script>
