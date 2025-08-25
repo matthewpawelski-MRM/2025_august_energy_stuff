@@ -1,14 +1,43 @@
 <script>
     (function() {
+        const origPush = history.pushState;
+        const origReplace = history.replaceState;
+
+        function fire() {
+            window.dispatchEvent(new Event('locationchange'));
+        }
+
+        history.pushState = function() {
+            const ret = origPush.apply(this, arguments);
+            fire();
+            return ret;
+        };
+
+        history.replaceState = function() {
+            const ret = origReplace.apply(this, arguments);
+            fire();
+            return ret;
+        };
+
+        window.addEventListener('popstate', fire); // back/forward
+        window.addEventListener('hashchange', fire); // #routing
+    })();
+    (function() {
 
         mrmChangeFunction()
 
-        // when popstate
-        window.addEventListener("popstate", (event) => {
-            //do something
-            mrmChangeFunction()
+        // using the locationchange method above
+        window.addEventListener('locationchange', () => {
+            // do something on *any* route change
+            mrmChangeFunction();
             mrmChangeBackFunction();
         });
+        // when popstate
+        /*    window.addEventListener("popstate", (event) => {
+                //do something
+                mrmChangeFunction()
+                mrmChangeBackFunction();
+            });  */
 
         function mrmChangeFunction() {
             whenReady(
@@ -86,6 +115,8 @@
                         (document.querySelector(".mini-cart-magic-hand-container") &&
                             document.querySelector("section#ac-pd-description-part") &&
                             document.querySelector('.ac-footer-disclaimer') && (
+								window.location.pathname.startsWith("/product/gm-energy-v2h-bundle-99999910") ||
+                                window.location.pathname.startsWith("/product/gm-energy-v2h-enablement-kit-99999904") ||
                                 window.location.pathname.startsWith("/product/gm-energy-storage-bundle-106-kwh-99999911") ||
                                 window.location.pathname.startsWith("/product/gm-energy-storage-bundle-177-kwh-99999912") ||
                                 window.location.pathname.startsWith("/product/gm-energy-storage-bundle-354-kwh-99999913") ||
@@ -97,7 +128,7 @@
                 },
                 () => {
                     let oldFooterPhoneNumber = `
-              <p style="line-height: 20px" data-flk-success="atNodeInserted245">Accessory questions, need help call <a href="tel:18448471118" data-flk-success="atNodeInserted245" data-di-id="di-id-b9f3ffae-e102b708">1-844-847-1118</a>.</p>
+              <p style="line-height: 20px" data-flk-success="atNodeInserted475">Accessory questions, need help call <a href="tel:18448471118" data-flk-success="atNodeInserted475" data-di-id="di-id-b9f3ffae-e102b708">1-844-847-1118</a>.</p>
             `;
 
                     //update old footer phone number
@@ -113,10 +144,10 @@
 
         // Attach a listener for all clicks on the page
         document.addEventListener("click", function() {
-            //       setTimeout(function() {
+            //    setTimeout(function() {
             mrmChangeFunction();
             mrmChangeBackFunction()
-            //       }, 500);
+            //    }, 200);
         });
 
         function whenReady(readyFunc, actionFunc, options) {
