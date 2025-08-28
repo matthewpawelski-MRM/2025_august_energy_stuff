@@ -30,7 +30,7 @@
         window.addEventListener('locationchange', () => {
             // do something on *any* route change
             mrmChangeFunction();
-            mrmChangeBackFunction();
+            // mrmChangeBackFunction();
         });
         // when popstate
         /*    window.addEventListener("popstate", (event) => {
@@ -62,13 +62,13 @@
               <div>Speak with a Home Energy Consultant - <span><a href="https://gmenergy.gm.com/energyappointment/s/" target="_blank">Book an Appointment</a></span></div>
             `;
 
-                    let footerPhoneNumber = `
-              <p style="line-height: 20px">
-                Need help, call 
-                <a href="tel:18336476937">1-833-647-6937</a>
-                .
-              </p>
-            `;
+            //         let footerPhoneNumber = `
+            //   <p style="line-height: 20px">
+            //     Need help, call 
+            //     <a href="tel:18336476937">1-833-647-6937</a>
+            //     .
+            //   </p>
+            // `;
 
                     const mrmPdpCallout = `
               <div class="mrm-pdp-charger-callout-container2">
@@ -87,12 +87,12 @@
                     }
 
                     //update footer phone number
-                    let footerNumberContainer = document.querySelector(".ac-footer-disclaimer");
-                    if (footerNumberContainer) {
-                        footerNumberContainer.innerHTML = footerPhoneNumber;
-                    } else {
-                        console.warn("footerNumberContainer not found");
-                    }
+                    // let footerNumberContainer = document.querySelector(".ac-footer-disclaimer");
+                    // if (footerNumberContainer) {
+                    //     footerNumberContainer.innerHTML = footerPhoneNumber;
+                    // } else {
+                    //     console.warn("footerNumberContainer not found");
+                    // }
 
                     //update Callout on PDP
                     if (jQuery('.mrm-pdp-charger-callout-container2').length < 1) {
@@ -108,45 +108,45 @@
         }
 
 
-        function mrmChangeBackFunction() {
-            whenReady(
-                () => {
-                    return (!
-                        (document.querySelector(".mini-cart-magic-hand-container") &&
-                            document.querySelector("section#ac-pd-description-part") &&
-                            document.querySelector('.ac-footer-disclaimer') && (
-								window.location.pathname.startsWith("/product/gm-energy-v2h-bundle-99999910") ||
-                                window.location.pathname.startsWith("/product/gm-energy-v2h-enablement-kit-99999904") ||
-                                window.location.pathname.startsWith("/product/gm-energy-storage-bundle-106-kwh-99999911") ||
-                                window.location.pathname.startsWith("/product/gm-energy-storage-bundle-177-kwh-99999912") ||
-                                window.location.pathname.startsWith("/product/gm-energy-storage-bundle-354-kwh-99999913") ||
-                                window.location.pathname.startsWith("/product/gm-energy-home-system-106-kwh-99999914") ||
-                                window.location.pathname.startsWith("/product/gm-energy-home-system-177-kwh-99999915") ||
-                                window.location.pathname.startsWith("/product/gm-energy-home-system-354-kwh-99999916"))
-                        )
-                    );
-                },
-                () => {
-                    let oldFooterPhoneNumber = `
-              <p style="line-height: 20px" data-flk-success="atNodeInserted475">Accessory questions, need help call <a href="tel:18448471118" data-flk-success="atNodeInserted475" data-di-id="di-id-b9f3ffae-e102b708">1-844-847-1118</a>.</p>
-            `;
+        // function mrmChangeBackFunction() {
+        //     whenReady(
+        //         () => {
+        //             return (!
+        //                 (document.querySelector(".mini-cart-magic-hand-container") &&
+        //                     document.querySelector("section#ac-pd-description-part") &&
+        //                     document.querySelector('.ac-footer-disclaimer') && (
+		// 						window.location.pathname.startsWith("/product/gm-energy-v2h-bundle-99999910") ||
+        //                         window.location.pathname.startsWith("/product/gm-energy-v2h-enablement-kit-99999904") ||
+        //                         window.location.pathname.startsWith("/product/gm-energy-storage-bundle-106-kwh-99999911") ||
+        //                         window.location.pathname.startsWith("/product/gm-energy-storage-bundle-177-kwh-99999912") ||
+        //                         window.location.pathname.startsWith("/product/gm-energy-storage-bundle-354-kwh-99999913") ||
+        //                         window.location.pathname.startsWith("/product/gm-energy-home-system-106-kwh-99999914") ||
+        //                         window.location.pathname.startsWith("/product/gm-energy-home-system-177-kwh-99999915") ||
+        //                         window.location.pathname.startsWith("/product/gm-energy-home-system-354-kwh-99999916"))
+        //                 )
+        //             );
+        //         },
+        //         () => {
+        //             let oldFooterPhoneNumber = `
+        //       <p style="line-height: 20px" data-flk-success="atNodeInserted475">Accessory questions, need help call <a href="tel:18448471118" data-flk-success="atNodeInserted475" data-di-id="di-id-b9f3ffae-e102b708">1-844-847-1118</a>.</p>
+        //     `;
 
-                    //update old footer phone number
-                    let footerNumberContainer = document.querySelector(".ac-footer-disclaimer");
-                    if (footerNumberContainer) {
-                        footerNumberContainer.innerHTML = oldFooterPhoneNumber;
-                    } else {
-                        console.warn("footerNumberContainer not found");
-                    }
-                }
-            )
-        }
+        //             //update old footer phone number
+        //             let footerNumberContainer = document.querySelector(".ac-footer-disclaimer");
+        //             if (footerNumberContainer) {
+        //                 footerNumberContainer.innerHTML = oldFooterPhoneNumber;
+        //             } else {
+        //                 console.warn("footerNumberContainer not found");
+        //             }
+        //         }
+        //     )
+        // }
 
         // Attach a listener for all clicks on the page
         document.addEventListener("click", function() {
             //    setTimeout(function() {
             mrmChangeFunction();
-            mrmChangeBackFunction()
+            // mrmChangeBackFunction()
             //    }, 200);
         });
 
@@ -203,7 +203,7 @@
 				border: 2px solid #1D7713;
 				border-radius: 8px;
 				text-align: center;
-				font-size: 1.25rem !important;
+				font-size: 1.25rem;
 				height: 48px;
 				vertical-align: middle;
 				font-family: Roboto,Helvetica,NanumGothic,sans-serif;
@@ -246,7 +246,7 @@
 				border: 2px solid #1D7713;
 				border-radius: 8px;
 				text-align: center;
-				font-size: 1.25rem !important;
+				font-size: 0.8rem;
 				height: 60px;
 				vertical-align: middle;
 				font-family: Roboto,Helvetica,NanumGothic,sans-serif;
@@ -272,7 +272,7 @@
 				border: 2px solid #000000;
 				border-radius: 8px;
 				text-align: left;
-				font-size: 1.25rem !important;
+				font-size: 1rem;
 				height: 60px;
 				vertical-align: middle;
 				font-family: Roboto,Helvetica,NanumGothic,sans-serif;
@@ -292,7 +292,7 @@
 			.mrm-cart-charger-callout {
 				border: 2px solid #000000;
 				border-radius: 8px;
-				font-size: 1.25rem !important;
+				font-size: 1rem;
 				height: 60px;
 				vertical-align: middle;
 				font-family: Roboto,Helvetica,NanumGothic,sans-serif;
